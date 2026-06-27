@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="宽度=设备宽度，初始尺度=1.0，最大尺度=1.0；用户可升级性=是">
+  <title>❤️ 给耿美臻 · 表白网页</title>
+  <!-- 清新风格 & 响应式 -->
+  <style>
+    * {
+边距:0；
+填充物:0；
+框尺寸:边框框；
+    }
+
+身体 {
+最小高度:100伏赫；
+背景:线性梯度（145deg， #fce8ec 0%， #fbd9e0 100%）；
+字体:'Segoe UI'，'PingFang SC'，Roboto，system-ui，-apple-system，无衬线；
+显示屏:柔性；
+合理内容:中心；
+对齐项目:中心；
+padding:20px；
+    }
+
+    /* 主卡片 – 浪漫玻璃质感 */
+.爱卡片 {
+最大宽度:600像素；
+宽度:100%；
+背景:rgba（255， 245， 247， 0.75）；
+背景滤镜:模糊（12px）；
+-webkit-背景滤镜:模糊（12px）；
+边框半径:56px 56px 56px；
+框影:0 20px 40px rgba（200， 70， 90， 0.20），
+0 8px 20px rgba（220， 100， 120， 0.12），
+嵌入 0 1px 4px rgba（255， 255， 255， 0.6）；
+padding:32px 28px 40px；
+文本对齐:中心；
+过渡:所有0.2秒缓解；
+边框:1px solid rgba（255， 210， 215， 0.4）；
+    }
+
+    /* 装饰小爱心 */
+.deco-hearts {
+字体大小:28px；
+字母间距:10px；
+颜色:#f55a7a；
+不透明度:0.6；
+边距底部:6px；
+    }
+
+h1 {
+字体大小:2.6rem；
+字体重量:600；
+颜色:#a0344e；
+字母间距:2px；
+      margin: 6px 0 8px;
+      text-shadow: 0 2px 8px rgba(230, 80, 110, 0.15);
+      word-break: break-word;
+    }
+
+    .sub-name {
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #b14b64;
+      background: rgba(255, 220, 225, 0.5);
+      display: inline-block;
+      padding: 0 24px;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 160, 180, 0.3);
+      line-height: 2.2;
+    }
+
+    .message-box {
+      background: rgba(255, 235, 238, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 40px;
+      padding: 22px 18px;
+      margin: 18px 0 24px;
+      border: 1px solid rgba(255, 180, 190, 0.3);
+      box-shadow: inset 0 2px 8px rgba(255, 200, 210, 0.2);
+    }
+
+    .message-box p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #481f2b;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    .message-box .heart-emoji {
+      color: #e63e5c;
+      display: inline-block;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    /* 动态爱心墙 */
+    .heart-wall {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 18px;
+      margin: 20px 0 20px;
+      padding: 6px 0;
+    }
+
+    .heart-wall span {
+      font-size: 2.2rem;
+      display: inline-block;
+      transition: 0.2s ease;
+      animation: floatHeart 3s infinite alternate ease-in-out;
+      cursor: default;
+    }
+
+    .heart-wall span:nth-child(odd) { animation-delay: 0.2s; }
+    .heart-wall span:nth-child(3n) { animation-delay: 0.6s; }
+    .heart-wall span:nth-child(5n+2) { animation-delay: 1.0s; }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0px) scale(0.95); }
+      100% { transform: translateY(-12px) scale(1.1); }
+    }
+
+    /* 特别按钮 – 点击表白 */
+    .btn-love {
+      background: #e84566;
+      border: none;
+      border-radius: 60px;
+      padding: 18px 38px;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: white;
+      box-shadow: 0 8px 20px rgba(220, 60, 90, 0.4);
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(4px);
+      margin: 10px 0 12px;
+    }
+
+    .btn-love:hover {
+      background: #d53a5a;
+      transform: scale(1.02);
+      box-shadow: 0 12px 28px rgba(200, 50, 80, 0.5);
+    }
+
+    .btn-love:active {
+      transform: scale(0.96);
+    }
+
+    .btn-love .heart-icon {
+      display: inline-block;
+      font-size: 2rem;
+      line-height: 1;
+      animation: pulse 1.8s infinite;
+    }
+
+    /* 隐藏的惊喜区域 */
+    .surprise-box {
+      margin-top: 24px;
+      padding: 16px 12px;
+      background: rgba(255, 215, 220, 0.3);
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px dashed #e8849a;
+      transition: 0.4s ease;
+    }
+
+    .surprise-content {
+      font-size: 1.25rem;
+      color: #4d1f2b;
+      font-weight: 400;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+
+    .surprise-content .big-heart {
+      font-size: 2.6rem;
+      color: #e63e5c;
+    }
+
+    .hidden-message {
+      opacity: 0.9;
+      background: rgba(255, 240, 242, 0.5);
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      font-weight: 400;
+      border: 1px solid #f5aabb;
+    }
+
+    .footnote {
+      margin-top: 28px;
+      font-size: 0.95rem;
+      color: #a05f6e;
+      opacity: 0.7;
+      letter-spacing: 1px;
+      border-top: 1px solid rgba(200, 130, 145, 0.2);
+      padding-top: 20px;
+    }
+
+    /* 移动端优化 */
+    @media (max-width: 480px) {
+      .love-card { padding: 24px 16px 30px; }
+      h1 { font-size: 2.2rem; }
+      .sub-name { font-size: 1.5rem; padding: 0 16px; }
+      .message-box p { font-size: 1.05rem; }
+      .btn-love { font-size: 1.3rem; padding: 14px 28px; }
+      .heart-wall span { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="love-card" role="main" aria-label="表白卡片">
+
+    <!-- 装饰 -->
+    <div class="deco-hearts">❤️ ❤️ ❤️</div>
+
+    <!-- 主标题 -->
+    <h1>给 耿美臻</h1>
+    <div class="sub-name">✨ 专属告白 ✨</div>
+
+    <!-- 主表白信息 -->
+    <div class="message-box">
+      <p>
+        <span class="heart-emoji">❤️</span> 
+        从第一眼见到你，我的世界就亮了。
+        <span class="heart-emoji">❤️</span>
+        <br>
+        你是我写过最美的情书，也是我最想留住的幸运。
+        <br>
+        <span style="font-size:1.6rem; display:inline-block; margin-top:6px;">🌹</span>
+      </p>
+    </div>
+
+    <!-- 动态爱心墙 (趣味) -->
+    <div class="heart-wall">
+      <span>💗</span><span>❤️‍🔥</span><span>💖</span>
+      <span>❤️</span><span>💕</span><span>💘</span>
+      <span>💝</span><span>❤️</span><span>💗</span>
+    </div>
+
+    <!-- 主要互动按钮 -->
+    <button class="btn-love" id="loveBtn">
+      <span class="heart-icon">❤️</span> 点击接受我的心
+    </button>
+
+    <!-- 惊喜区域 (点击后显示) -->
+    <div class="surprise-box" id="surpriseBox" style="display: none;">
+      <div class="surprise-content">
+        <span class="big-heart">💖</span>
+        <span class="hidden-message">耿美臻，做我女朋友好吗？</span>
+        <span class="big-heart">💖</span>
+      </div>
+      <div style="margin-top:12px; font-size:1rem; color:#7a4252;">
+        <span>✨ 你是我的一切 ✨</span>
+      </div>
+    </div>
+
+    <!-- 落款 / 小彩蛋 -->
+    <div class="footnote">
+      🌸 永远为你心动 · 2026 🌸
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const loveBtn = document.getElementById('loveBtn');
+      const surpriseBox = document.getElementById('surpriseBox');
+      let isRevealed = false;
+
+      // 点击按钮显示惊喜 + 浪漫反馈
+      loveBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        if (!isRevealed) {
+          // 第一次点击：显示惊喜
+          surpriseBox.style.display = 'block';
+          surpriseBox.style.animation = 'fadeInUp 0.5s ease';
+          loveBtn.innerHTML = '<span class="heart-icon">💞</span> 你已住进我心里';
+          loveBtn.style.background = '#b84a64';
+          loveBtn.style.boxShadow = '0 8px 24px rgba(180, 60, 90, 0.6)';
+          isRevealed = true;
+
+          // 额外小彩蛋：页面标题改变
+          document.title = '❤️ 耿美臻 · 我爱你 ❤️';
+          
+          // 手机轻微震动 (如果支持)
+          if (navigator.vibrate) {
+            navigator.vibrate(30);
+          }
+
+          // 插入一个飘落爱心的效果 (轻量)
+          createFloatingHearts();
+        } else {
+          // 已经表白过了，再次点击显示甜蜜提醒
+          alert('💗 你已经对我表白啦！我也好喜欢你，耿美臻 💗');
+          // 再次振动
+          if (navigator.vibrate) {
+            navigator.vibrate(15);
+          }
+        }
+      });
+
+      // 创建几个漂浮爱心 (纯装饰)
+      function createFloatingHearts() {
+        const heartSymbols = ['❤️', '💕', '💗', '❤️‍🔥', '💖'];
+        for (let i = 0; i < 6; i++) {
+          const heart = document.createElement('div');
+          heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+          heart.style.position = 'fixed';
+          heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+          heart.style.left = (10 + Math.random() * 80) + '%';
+          heart.style.top = '-10%';
+          heart.style.pointerEvents = 'none';
+          heart.style.zIndex = '999';
+          heart.style.opacity = '0.7';
+          heart.style.transition = 'all 4s ease-out';
+          heart.style.animation = `floatDown ${4 + Math.random() * 3}s linear forwards`;
+          document.body.appendChild(heart);
+
+          // 用JS动画控制掉落
+          setTimeout(() => {
+            heart.style.top = '110%';
+            heart.style.opacity = '0';
+          }, 50);
+
+          // 移除元素
+          setTimeout(() => {
+            if (heart.parentNode) heart.parentNode.removeChild(heart);
+          }, 6000);
+        }
+      }
+
+      // 添加一个简单的 fadeInUp 动画 (通过 style 注入)
+      const styleSheet = document.createElement('style');
+      styleSheet.textContent = `
+        @keyframes fadeInUp {
+          0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+          100% { opacity: 1; transform: translateY(0px) scale(1); }
+        }
+        @keyframes floatDown {
+          0% { transform: translateY(0) rotate(0deg); }
+          100% { transform: translateY(90vh) rotate(15deg); }
+        }
+      `;
+      document.head.appendChild(styleSheet);
+
+      // 控制台小彩蛋 (写给耿美臻)
+      console.log('%c❤️ 给耿美臻 ❤️', 'font-size:20px; color:#e84566; font-weight:bold;');
+      console.log('%c你是我最想留住的幸运。', 'font-size:14px; color:#a0344e;');
+
+      // 如果用户双击页面，显示爱心 (小趣味)
+      document.addEventListener('dblclick', function() {
+        if (!isRevealed) {
+          // 双击显示一个惊喜提示
+          alert('💖 双击了我的心 ~ 耿美臻，你感受到我的爱了吗？ 💖');
+        } else {
+          alert('💞 你已经表白成功啦！我们在一起吧 💞');
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
